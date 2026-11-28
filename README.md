@@ -11,7 +11,7 @@ CryptoPulse es una app de monitoreo de criptomonedas en tiempo real. Se implemen
 | `swiftui/` | App nativa completa (SwiftUI, Core Data, WebSocket de Binance, Swift Charts) |
 | `flutter/` | Versión mínima en Flutter con la misma prueba de rendimiento |
 | `mediciones/` | Resultados de las pruebas (capturas y tabla) |
-| `docs/` | Página del proyecto (GitHub Pages) |
+| `docs/` | [Página del proyecto (GitHub Pages)](https://fernandocasco.github.io/cryptopulse/) |
 
 ## Equipo
 
