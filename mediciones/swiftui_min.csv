@@ -1,0 +1,10 @@
+tecnologia,frecuencia,corrida,lista,fps_promedio,fps_minimo,jank_pct,eventos_por_s_reportado,cuadros,duracion_real_s,eventos_por_s_corregido,hora
+SwiftUI mínima,En vivo,1,oculta,59.7,44.0,0.2,9,1907,31.9,8,2026-11-28 01:18
+SwiftUI mínima,En vivo,2,oculta,60.0,60.0,0.1,9,1918,32.0,8,2026-11-28 01:19
+SwiftUI mínima,10 Hz,1,oculta,60.0,60.0,0.1,106,1918,32.0,99,2026-11-28 01:26
+SwiftUI mínima,10 Hz,2,oculta,59.9,58.0,0.1,106,1916,32.0,99,2026-11-28 01:27
+SwiftUI mínima,30 Hz,1,oculta,59.8,58.0,0.3,323,1914,32.0,303,2026-11-28 01:28
+SwiftUI mínima,30 Hz,2,oculta,59.9,58.0,0.2,323,1914,32.0,303,2026-11-28 01:29
+SwiftUI mínima,60 Hz,1,oculta,59.6,56.0,0.7,625,1905,32.0,587,2026-11-28 01:31
+SwiftUI mínima,60 Hz,2,oculta,59.7,58.0,0.5,626,1909,32.0,587,2026-11-28 01:33
+SwiftUI mínima,60 Hz,1,visible,18.8,12.1,70.9,334,608,32.3,310,2026-11-28 01:34

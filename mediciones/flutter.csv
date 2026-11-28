@@ -1,0 +1,10 @@
+tecnologia,frecuencia,corrida,lista,fps_promedio,fps_minimo,jank_pct,eventos_por_s,cuadros,hora
+Flutter,En vivo,1,oculta,25.5,17.1,82.4,9,766,2026-11-28 12:30
+Flutter,En vivo,2,oculta,24.7,14.0,83.8,8,742,2026-11-28 12:32
+Flutter,10 Hz,1,oculta,23.4,15.0,83.4,100,703,2026-11-28 12:33
+Flutter,10 Hz,2,oculta,24.0,15.5,85.7,100,721,2026-11-28 12:34
+Flutter,30 Hz,1,oculta,24.3,16.0,84.0,304,732,2026-11-28 12:34
+Flutter,30 Hz,2,oculta,23.4,15.5,84.5,304,702,2026-11-28 12:35
+Flutter,60 Hz,1,oculta,23.8,16.0,85.1,590,717,2026-11-28 12:39
+Flutter,60 Hz,2,oculta,24.9,17.4,81.5,588,750,2026-11-28 12:41
+Flutter,60 Hz,1,visible,21.3,15.4,95.2,514,645,2026-11-28 12:42

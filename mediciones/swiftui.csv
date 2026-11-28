@@ -1,0 +1,11 @@
+tecnologia,frecuencia,corrida,medidor_flotante,fps_promedio,fps_minimo,jank_pct,eventos_por_s,fecha_hora
+SwiftUI,En vivo,1,apagado,10.6,1.5,54.8,7,2026-11-28 00:02
+SwiftUI,En vivo,2,apagado,28.1,2.3,33.0,11,2026-11-28 00:03
+SwiftUI,10 Hz,1,apagado,28.9,1.8,38.3,90,2026-11-27 23:48
+SwiftUI,10 Hz,2,apagado,25.4,2.2,38.4,85,2026-11-27 23:49
+SwiftUI,30 Hz,1,apagado,4.9,1.4,100.0,87,2026-11-27 23:56
+SwiftUI,30 Hz,2,apagado,5.5,2.9,100.0,78,2026-11-27 23:57
+SwiftUI,60 Hz,1,apagado,4.9,1.7,100.0,71,2026-11-27 23:58
+SwiftUI,60 Hz,2,apagado,5.8,1.8,99.4,87,2026-11-27 23:59
+SwiftUI,30 Hz,previa,encendido,7.6,3.7,99.6,122,2026-11-27 23:43
+SwiftUI,60 Hz,previa,encendido,10.3,3.7,100.0,135,2026-11-27 23:44

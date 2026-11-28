@@ -80,28 +80,37 @@ code{background:var(--accent-soft);padding:1px 6px;border-radius:5px;font-size:.
 <section id="metodo">
   <h2>Método</h2>
   <p>La misma prueba en ambas tecnologías: diez activos que actualizan su precio a una frecuencia por activo de En vivo, 10, 30 o 60 Hz (hasta 600 eventos por segundo), durante 30 segundos. Se registra el FPS promedio, el FPS mínimo, el porcentaje de jank (cuadros que tardan más de 25 ms) y los eventos por segundo procesados.</p>
-  <p>Entorno: macOS 12.6.5 en VMware Workstation Pro (8 GB de RAM, 4 núcleos, sin aceleración gráfica), Xcode 14.2 y simulador de iPhone 14 Pro con iOS 16.2. Las dos apps corren en modo Debug porque el simulador de iOS no ejecuta Flutter en modo release.</p>
-  <p class="note">Limitación importante: sin GPU, los FPS absolutos están muy por debajo de los de un iPhone real. Lo que se compara es el comportamiento relativo de cada tecnología en el mismo entorno, no la cifra absoluta.</p>
+  <p>Entorno: macOS 12.6.5 en VMware Workstation Pro (8 GB de RAM, 4 núcleos, sin aceleración gráfica), Xcode 14.2 y simulador de iPhone 14 Pro con iOS 16.2. Se probaron tres versiones: la app completa de SwiftUI, una versión mínima de SwiftUI y una versión mínima de Flutter, para separar el efecto de la tecnología del efecto de lo que hace cada app. Todo corre en modo Debug porque el simulador de iOS no ejecuta Flutter en modo release.</p>
+  <p class="note">Limitación importante: sin GPU, los FPS absolutos están muy por debajo de los de un iPhone real. Lo que se compara es el comportamiento relativo de cada versión en el mismo entorno, no la cifra absoluta. Además, el modo Debug de Flutter es más lento que su modo release, así que estos resultados probablemente lo penalizan; los estudios publicados que midieron en release (más abajo) encontraron un rendimiento de interfaz comparable al nativo.</p>
 </section>
 
 <section id="resultados">
   <h2>Resultados</h2>
   <div class="tablewrap">
   <table>
-    <thead><tr><th>Frecuencia</th><th>Tecnología</th><th>FPS prom.</th><th>FPS mín.</th><th>Jank</th><th>Eventos/s</th></tr></thead>
+    <thead><tr><th>Frecuencia</th><th>Versión</th><th>FPS prom.</th><th>FPS mín.</th><th>Jank</th><th>Eventos/s</th></tr></thead>
     <tbody id="rows">
-      <tr><td>En vivo</td><td>SwiftUI</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td></tr>
-      <tr><td>En vivo</td><td>Flutter</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td></tr>
-      <tr><td>10 Hz</td><td>SwiftUI</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td></tr>
-      <tr><td>10 Hz</td><td>Flutter</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td></tr>
-      <tr><td>30 Hz</td><td>SwiftUI</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td></tr>
-      <tr><td>30 Hz</td><td>Flutter</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td></tr>
-      <tr><td>60 Hz</td><td>SwiftUI</td><td class="num">11.8</td><td class="num pending">pendiente</td><td class="num">100 %</td><td class="num pending">pendiente</td></tr>
-      <tr><td>60 Hz</td><td>Flutter</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td></tr>
+      <tr><td rowspan="3">En vivo</td><td>SwiftUI completa</td><td class="num">19.4 <span class="note">(10.6–28.1)</span></td><td class="num">1.9</td><td class="num">43.9 %</td><td class="num">9</td></tr>
+      <tr><td>SwiftUI mínima</td><td class="num">59.9 <span class="note">(59.7–60.0)</span></td><td class="num">52.0</td><td class="num">0.2 %</td><td class="num">8</td></tr>
+      <tr><td>Flutter mínima</td><td class="num">24.8 <span class="note">(24.2–25.5)</span></td><td class="num">16.0</td><td class="num">83.0 %</td><td class="num">8</td></tr>
+      <tr><td rowspan="3">10 Hz</td><td>SwiftUI completa</td><td class="num">27.1 <span class="note">(25.4–28.9)</span></td><td class="num">2.0</td><td class="num">38.3 %</td><td class="num">88</td></tr>
+      <tr><td>SwiftUI mínima</td><td class="num">60.0 <span class="note">(59.9–60.0)</span></td><td class="num">59.0</td><td class="num">0.1 %</td><td class="num">99</td></tr>
+      <tr><td>Flutter mínima</td><td class="num">23.7 <span class="note">(23.4–24.0)</span></td><td class="num">15.2</td><td class="num">84.6 %</td><td class="num">100</td></tr>
+      <tr><td rowspan="3">30 Hz</td><td>SwiftUI completa</td><td class="num">5.2 <span class="note">(4.9–5.5)</span></td><td class="num">2.1</td><td class="num">100.0 %</td><td class="num">82</td></tr>
+      <tr><td>SwiftUI mínima</td><td class="num">59.8 <span class="note">(59.8–59.9)</span></td><td class="num">58.0</td><td class="num">0.2 %</td><td class="num">303</td></tr>
+      <tr><td>Flutter mínima</td><td class="num">23.9 <span class="note">(23.4–24.3)</span></td><td class="num">15.8</td><td class="num">84.2 %</td><td class="num">304</td></tr>
+      <tr><td rowspan="3">60 Hz</td><td>SwiftUI completa</td><td class="num">5.3 <span class="note">(4.9–5.8)</span></td><td class="num">1.8</td><td class="num">99.7 %</td><td class="num">79</td></tr>
+      <tr><td>SwiftUI mínima</td><td class="num">59.7 <span class="note">(59.6–59.7)</span></td><td class="num">57.0</td><td class="num">0.6 %</td><td class="num">587</td></tr>
+      <tr><td>Flutter mínima</td><td class="num">24.4 <span class="note">(23.8–24.9)</span></td><td class="num">16.7</td><td class="num">83.3 %</td><td class="num">589</td></tr>
+      <tr><td rowspan="2">60 Hz, lista visible</td><td>SwiftUI mínima</td><td class="num">18.8</td><td class="num">12.1</td><td class="num">70.9 %</td><td class="num">310</td></tr>
+      <tr><td>Flutter mínima</td><td class="num">21.3</td><td class="num">15.4</td><td class="num">95.2 %</td><td class="num">514</td></tr>
     </tbody>
   </table>
   </div>
-  <p class="note" style="margin-top:10px">Interpretación de los resultados: pendiente de las mediciones finales.</p>
+  <p class="note" style="margin-top:10px">Promedios de 2 corridas de 30 s con la lista de precios oculta (3 en el caso de Flutter En vivo); entre paréntesis, el rango de FPS promedio. Eventos/s son los eventos realmente procesados.</p>
+  <h3>Qué muestran los datos</h3>
+  <p>La app completa de SwiftUI se satura a partir de 30 Hz (unos 5 FPS y 80 eventos por segundo procesados de 300 o 600 pedidos). Es probable que se deba a lo que hace la app con cada evento (publicar diccionarios observables que vuelven a evaluar las pantallas que los observan, actualizar los mini gráficos, evaluar alertas y guardar historial en Core Data) y no al framework, aunque no se perfiló qué parte pesa más. La versión mínima de SwiftUI, que solo actualiza las filas, procesa los 600 eventos por segundo a unos 60 FPS con menos de 1 % de jank.</p>
+  <p>La versión mínima de Flutter procesa también toda la carga, pero se mantiene en unos 24 FPS en cualquier frecuencia, incluso con 9 eventos por segundo. Su límite en este entorno es el costo de dibujar cada cuadro, no el procesamiento de eventos. Con la lista de precios visible a 60 Hz, ambas versiones bajan a unos 20 FPS.</p>
 </section>
 
 <section id="literatura">
@@ -121,7 +130,7 @@ code{background:var(--accent-soft);padding:1px 6px;border-radius:5px;font-size:.
     <thead><tr><th>Escenario</th><th>Recomendación</th><th>Por qué</th></tr></thead>
     <tbody>
       <tr><td>App solo para iOS que usa hardware o frameworks de Apple a fondo (HealthKit, cámara, sensores, widgets, visionOS)</td><td><strong>SwiftUI</strong></td><td>Acceso directo a las APIs sin capas intermedias y menor uso de memoria en tareas de hardware (Lin, 2025).</td></tr>
-      <tr><td>Interfaz muy intensiva en actualizaciones en tiempo real y fluidez máxima</td><td><strong>SwiftUI</strong></td><td>Menos capas entre los datos y la pantalla; confirmar con las mediciones de este proyecto.</td></tr>
+      <tr><td>Interfaz muy intensiva en actualizaciones en tiempo real y fluidez máxima</td><td><strong>SwiftUI</strong></td><td>En nuestras pruebas la versión mínima de SwiftUI mantuvo unos 60 FPS con 600 eventos por segundo, frente a unos 24 FPS de Flutter en modo Debug.</td></tr>
       <tr><td>Un equipo pequeño que necesita la misma app en iOS y Android con una interfaz propia y consistente</td><td><strong>Flutter</strong></td><td>Una sola base de código con su propio motor de render; rendimiento de UI comparable al nativo en estudios (Lin, 2025).</td></tr>
       <tr><td>Equipo con experiencia en JavaScript/React, MVP rápido y presupuesto limitado</td><td><strong>React Native</strong></td><td>Cerca de 70 % del tiempo y 30 % menos de costo frente a nativo (Ramachandrappa, 2024).</td></tr>
       <tr><td>App con mucha interfaz compartida y pocas funciones del sistema</td><td><strong>Híbrido</strong></td><td>Flutter o React Native para la UI y módulos nativos para lo que toca el sistema.</td></tr>
