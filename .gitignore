@@ -1,0 +1,6 @@
+.DS_Store
+build/
+.dart_tool/
+Pods/
+xcuserdata/
+DerivedData/

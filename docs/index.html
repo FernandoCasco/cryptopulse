@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CryptoPulse: SwiftUI vs Flutter en iOS</title>
+<meta name="description" content="Análisis comparativo del desarrollo nativo con SwiftUI frente a Flutter y React Native para aplicaciones iOS. Proyecto ETPS4, UTEC.">
+<style>
+:root{
+  --bg:#f7f8fa; --card:#ffffff; --ink:#14181f; --muted:#5b6472; --line:#e1e5ea;
+  --accent:#1f6feb; --accent-soft:#e7f0ff; --good:#0f8a4b; --warn:#a15c00;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0f1319; --card:#171c24; --ink:#e8ecf1; --muted:#9aa5b4; --line:#262d38; --accent:#5aa2ff; --accent-soft:#17263d; --good:#4cc38a; --warn:#e0a04a; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:56px 16px 40px;border-bottom:1px solid var(--line);background:var(--card)}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px}
+header .wrap{padding:0}
+.tag{display:inline-block;font-size:13px;color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:999px;font-weight:600}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:16px 0 12px;letter-spacing:-.02em}
+.lead{color:var(--muted);max-width:68ch;margin:0}
+nav{position:sticky;top:0;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:18px;overflow-x:auto;padding-top:12px;padding-bottom:12px}
+nav a{color:var(--muted);text-decoration:none;font-size:14px;white-space:nowrap;font-weight:500}
+nav a:hover{color:var(--accent)}
+section{padding:44px 0 8px}
+h2{font-size:26px;margin:0 0 14px;letter-spacing:-.01em}
+h3{font-size:18px;margin:24px 0 8px}
+p{margin:0 0 14px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card h3{margin-top:0}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:color-mix(in srgb,var(--bg) 60%,var(--card))}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--muted)}
+.pending{color:var(--warn);font-style:italic}
+a{color:var(--accent)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.btn.alt{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+footer{margin-top:56px;padding:28px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+code{background:var(--accent-soft);padding:1px 6px;border-radius:5px;font-size:.92em}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="tag">ETPS4 · UTEC · Ciclo 02-2026</span>
+    <h1>CryptoPulse: SwiftUI frente a Flutter y React Native en iOS</h1>
+    <p class="lead">Una app de monitoreo de criptomonedas en tiempo real, construida de forma nativa en SwiftUI y replicada en Flutter, para medir qué pasa con el rendimiento cuando llegan cientos de eventos de mercado por segundo.</p>
+    <div class="btns">
+      <a class="btn" href="https://github.com/FernandoCasco/cryptopulse">Ver el repositorio</a>
+      <a class="btn alt" href="#resultados">Ir a los resultados</a>
+    </div>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="#proyecto">El proyecto</a><a href="#metodo">Método</a><a href="#resultados">Resultados</a><a href="#literatura">Literatura</a><a href="#escenarios">Cuándo usar cada uno</a><a href="#equipo">Equipo</a>
+</div></nav>
+
+<main class="wrap">
+<section id="proyecto">
+  <h2>El proyecto</h2>
+  <p>CryptoPulse muestra precios de diez criptomonedas en vivo desde el WebSocket público de Binance, gráficos de velas, lista de seguimiento, alertas de precio con notificaciones, historial guardado con Core Data y un módulo de análisis que mide su propio rendimiento. La versión SwiftUI es la aplicación completa; la versión Flutter es una versión mínima con la misma prueba de rendimiento.</p>
+  <div class="grid">
+    <div class="card"><h3>SwiftUI (nativo)</h3><p class="note">Ocho pantallas, Core Data, WebSocket, Swift Charts, notificaciones locales. Sin librerías externas.</p></div>
+    <div class="card"><h3>Flutter</h3><p class="note">Versión mínima en Dart sin plugins: diez activos, frecuencia configurable y medidor de FPS y jank.</p></div>
+    <div class="card"><h3>React Native</h3><p class="note">No se construyó por tiempo. Se analiza con la literatura citada más abajo.</p></div>
+  </div>
+</section>
+
+<section id="metodo">
+  <h2>Método</h2>
+  <p>La misma prueba en ambas tecnologías: diez activos que actualizan su precio a una frecuencia por activo de En vivo, 10, 30 o 60 Hz (hasta 600 eventos por segundo), durante 30 segundos. Se registra el FPS promedio, el FPS mínimo, el porcentaje de jank (cuadros que tardan más de 25 ms) y los eventos por segundo procesados.</p>
+  <p>Entorno: macOS 12.6.5 en VMware Workstation Pro (8 GB de RAM, 4 núcleos, sin aceleración gráfica), Xcode 14.2 y simulador de iPhone 14 Pro con iOS 16.2. Las dos apps corren en modo Debug porque el simulador de iOS no ejecuta Flutter en modo release.</p>
+  <p class="note">Limitación importante: sin GPU, los FPS absolutos están muy por debajo de los de un iPhone real. Lo que se compara es el comportamiento relativo de cada tecnología en el mismo entorno, no la cifra absoluta.</p>
+</section>
+
+<section id="resultados">
+  <h2>Resultados</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Frecuencia</th><th>Tecnología</th><th>FPS prom.</th><th>FPS mín.</th><th>Jank</th><th>Eventos/s</th></tr></thead>
+    <tbody id="rows">
+      <tr><td>En vivo</td><td>SwiftUI</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td></tr>
+      <tr><td>En vivo</td><td>Flutter</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td></tr>
+      <tr><td>10 Hz</td><td>SwiftUI</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td></tr>
+      <tr><td>10 Hz</td><td>Flutter</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td></tr>
+      <tr><td>30 Hz</td><td>SwiftUI</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td></tr>
+      <tr><td>30 Hz</td><td>Flutter</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td></tr>
+      <tr><td>60 Hz</td><td>SwiftUI</td><td class="num">11.8</td><td class="num pending">pendiente</td><td class="num">100 %</td><td class="num pending">pendiente</td></tr>
+      <tr><td>60 Hz</td><td>Flutter</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td><td class="num pending">pendiente</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note" style="margin-top:10px">Interpretación de los resultados: pendiente de las mediciones finales.</p>
+</section>
+
+<section id="literatura">
+  <h2>Lo que dice la literatura</h2>
+  <p>Como no construimos React Native, y para contrastar nuestras mediciones, usamos estudios publicados.</p>
+  <h3>Flutter frente a nativo en iOS</h3>
+  <p>Lin (2025) midió una app de muestra en un iPhone 12 con iOS 18.1.1 en compilaciones release. El arranque fue prácticamente igual al nativo y el uso de CPU fue comparable (con 100 elementos en lista, 4.35 % en Flutter frente a 6.83 % en nativo). A cambio, la app Flutter pesó 28.5 MB frente a 1.3 MB, usó mucha más memoria en tareas de hardware (103 MB frente a 14 MB con la cámara) y tardó mucho más en completar una lectura del acelerómetro (797 ms frente a 49 ms). La tesis concluye que el nativo sigue siendo superior para aplicaciones intensivas en hardware y sistema, y sugiere un modelo híbrido.</p>
+  <h3>React Native frente a nativo</h3>
+  <p>Ramachandrappa (2024) construyó apps equivalentes en Swift/Kotlin y en React Native. Encontró que el nativo arrancaba más rápido, usaba menos CPU, memoria y batería y era más fluido en animaciones intensivas, pero React Native requirió cerca del 70 % del tiempo de desarrollo y redujo el costo en alrededor de 30 %. El artículo no publica cifras exactas de CPU, memoria ni FPS.</p>
+  <p class="note">Fuentes: Lin, F. (2025). <em>A comparative analysis of Flutter and native mobile application development</em>. Universidad de Ámsterdam. · Ramachandrappa, N. C. (2024). A comparative analysis of native vs React Native mobile app development. <em>IJCTT, 72</em>(9), 57-62.</p>
+</section>
+
+<section id="escenarios">
+  <h2>Cuándo conviene cada enfoque</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Escenario</th><th>Recomendación</th><th>Por qué</th></tr></thead>
+    <tbody>
+      <tr><td>App solo para iOS que usa hardware o frameworks de Apple a fondo (HealthKit, cámara, sensores, widgets, visionOS)</td><td><strong>SwiftUI</strong></td><td>Acceso directo a las APIs sin capas intermedias y menor uso de memoria en tareas de hardware (Lin, 2025).</td></tr>
+      <tr><td>Interfaz muy intensiva en actualizaciones en tiempo real y fluidez máxima</td><td><strong>SwiftUI</strong></td><td>Menos capas entre los datos y la pantalla; confirmar con las mediciones de este proyecto.</td></tr>
+      <tr><td>Un equipo pequeño que necesita la misma app en iOS y Android con una interfaz propia y consistente</td><td><strong>Flutter</strong></td><td>Una sola base de código con su propio motor de render; rendimiento de UI comparable al nativo en estudios (Lin, 2025).</td></tr>
+      <tr><td>Equipo con experiencia en JavaScript/React, MVP rápido y presupuesto limitado</td><td><strong>React Native</strong></td><td>Cerca de 70 % del tiempo y 30 % menos de costo frente a nativo (Ramachandrappa, 2024).</td></tr>
+      <tr><td>App con mucha interfaz compartida y pocas funciones del sistema</td><td><strong>Híbrido</strong></td><td>Flutter o React Native para la UI y módulos nativos para lo que toca el sistema.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="equipo">
+  <h2>Equipo</h2>
+  <p>Miguel Garay José Ricardo · Orellana Zelaya Aristides Antonio · Pérez Casco Fernando Miguel · Vicente Beltan Mario Ernesto.<br>
+  Catedrático: Ing. José Orlando Girón Barrera. Universidad Tecnológica de El Salvador.</p>
+</section>
+</main>
+
+<footer><div class="wrap">Proyecto académico ETPS4 · Código y mediciones en el repositorio de GitHub.</div></footer>
+</body>
+</html>
